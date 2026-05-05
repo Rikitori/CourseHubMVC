@@ -1,0 +1,59 @@
+@model CreateLessonViewModel
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Bài Giảng";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">@ViewData["Title"]</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <input type="hidden" value="@ViewBag.LessonId" name="id">
+                        <div asp-validation-summary="All" class="alert alert-danger" style="display:none;"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="LessonTitle" class="form-label">Tiêu Đề Bài Giảng</label>
+                            <input asp-for="LessonTitle" class="form-control" placeholder="Nhập tiêu đề bài giảng">
+                            <span asp-validation-for="LessonTitle" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Content" class="form-label">Nội Dung</label>
+                            <textarea asp-for="Content" class="form-control" rows="8" placeholder="Nhập nội dung bài giảng"></textarea>
+                            <span asp-validation-for="Content" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="YouTubeUrl" class="form-label">Link Video YouTube</label>
+                            <input asp-for="YouTubeUrl" type="url" class="form-control" placeholder="https://www.youtube.com/embed/...">
+                            <small class="form-text text-muted">Ví dụ: https://www.youtube.com/embed/dQw4w9WgXcQ</small>
+                            <span asp-validation-for="YouTubeUrl" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="LessonOrder" class="form-label">Thứ Tự Bài Giảng</label>
+                            <input asp-for="LessonOrder" type="number" class="form-control" placeholder="Ví dụ: 1, 2, 3">
+                            <span asp-validation-for="LessonOrder" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Cập Nhật</button>
+                            <a asp-action="Lessons" asp-route-id="@ViewBag.CourseId" class="btn btn-secondary">Hủy</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

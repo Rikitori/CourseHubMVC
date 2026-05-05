@@ -1,0 +1,50 @@
+@model Course
+
+@{
+    ViewData["Title"] = "Học: " + Model.CourseName;
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Lessons Sidebar -->
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">@Model.CourseName</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    @foreach (var lesson in Model.Lessons)
+                    {
+                        <a asp-action="ViewLesson" asp-route-id="@lesson.LessonId" 
+                           class="list-group-item list-group-item-action">
+                            <strong>Bài @lesson.LessonOrder:</strong><br>
+                            <small>@lesson.LessonTitle</small>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">@Model.CourseName</h4>
+                </div>
+                <div class="card-body">
+                    @if (Model.Lessons == null || Model.Lessons.Count == 0)
+                    {
+                        <p class="text-muted">Chọn một bài giảng từ danh sách bên trái để bắt đầu học.</p>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Chọn một bài giảng từ danh sách bên trái để bắt đầu học.</p>
+                        <div class="alert alert-info">
+                            Khóa học này có @Model.Lessons.Count bài giảng
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

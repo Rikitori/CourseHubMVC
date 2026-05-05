@@ -1,0 +1,282 @@
+﻿@{
+    ViewData["Title"] = "Trang Chủ - CourseHub";
+}
+
+<!-- Hero Section với Background Image -->
+<div class="hero-section text-white py-lg-5 py-4" style="background: linear-gradient(rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.85)), url(@(Url.Content("~/sourses/IMG_4023.png"))); background-size: cover; background-position: center; background-attachment: fixed; min-height: 450px;">
+    <div class="container text-center d-flex flex-column justify-content-center h-100">
+        <div class="hero-content">
+            <div class="mb-4">
+                <i class="bi bi-mortarboard-fill" style="font-size: 4rem; opacity: 0.95;"></i>
+            </div>
+            <h1 class="display-4 fw-bold mb-4 text-white">Chào Mừng Đến CourseHub</h1>
+            <p class="lead mb-4 text-white">Nền tảng học trực tuyến hàng đầu - Nơi kiến thức được chia sẻ và kỹ năng được phát triển</p>
+            @if (User.Identity?.IsAuthenticated == false)
+            {
+                <div>
+                    <a href="@Url.Action("Register", "Auth")" class="btn btn-primary btn-lg me-2 mb-2">
+                        <i class="bi bi-rocket-fill me-2"></i>Đăng Ký Ngay
+                    </a>
+                    <a href="@Url.Action("Login", "Auth")" class="btn btn-secondary btn-lg mb-2">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Đăng Nhập
+                    </a>
+                </div>
+            }
+            else
+            {
+                <a href="@Url.Action("Index", "Courses")" class="btn btn-light btn-lg">
+                    <i class="bi bi-search me-2"></i>Khám Phá Khóa Học
+                </a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+<!-- Features Section với Icons đẹp -->
+<section class="features-section mb-5">
+    <h2 class="text-center mb-5 display-6">
+        <i class="bi bi-star-fill text-warning me-2"></i>Tại Sao Chọn CourseHub?
+    </h2>
+        
+    <div class="row g-4">
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm feature-card text-center border-0 overflow-hidden">
+                <div class="card-image-wrapper overflow-hidden" style="height: 200px;">
+                        <img src="@(Url.Content("~/sourses/IMG_4027.png"))" alt="Khóa Học Đa Dạng" class="card-img-top w-100 h-100 object-fit-cover">
+                </div>
+                <div class="card-body pt-4">
+                    <div class="feature-icon mb-3" style="font-size: 2.5rem; color: #667eea;">
+                        <i class="bi bi-play-circle"></i>
+                    </div>
+                    <h5 class="card-title mt-3 fw-bold">Khóa Học Đa Dạng</h5>
+                    <p class="card-text">Hơn 15 khóa học chất lượng từ các giảng viên chuyên nghiệp bao gồm lập trình, thiết kế, marketing và nhiều lĩnh vực khác</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm feature-card text-center border-0 overflow-hidden">
+                <div class="card-image-wrapper overflow-hidden" style="height: 200px;">
+                    <img src="@(Url.Content("~/sourses/IMG_4024.png"))" alt="Giảng Viên Chuyên Nghiệp" class="card-img-top w-100 h-100 object-fit-cover" loading="lazy">
+                </div>
+                <div class="card-body pt-4">
+                    <div class="feature-icon mb-3" style="font-size: 2.5rem; color: #764ba2;">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <h5 class="card-title mt-3 fw-bold">Giảng Viên Chuyên Nghiệp</h5>
+                    <p class="card-text">Được dạy bởi những chuyên gia có kinh nghiệm trong lĩnh vực với phương pháp dạy học hiệu quả</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm feature-card text-center border-0 overflow-hidden">
+                <div class="card-image-wrapper overflow-hidden" style="height: 200px;">
+                    <img src="@(Url.Content("~/sourses/IMG_4025.png"))" alt="Học Theo Lịch Riêng" class="card-img-top w-100 h-100 object-fit-cover">
+                </div>
+                <div class="card-body pt-4">
+                    <div class="feature-icon mb-3" style="font-size: 2.5rem; color: #26D07C;">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                    <h5 class="card-title mt-3 fw-bold">Học Theo Lịch Riêng</h5>
+                    <p class="card-text">Học bất cứ lúc nào, ở bất cứ đâu với tốc độ của bạn - Không giới hạn thời gian học tập</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Stats Section với Background -->
+    <section class="stats-section py-5 rounded-3 mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="row g-4 text-center">
+            <div class="col-lg-3 col-md-6 stat-card">
+                <div class="stat-number display-5 fw-bold mb-2" style="color: white;">50+</div>
+                <i class="bi bi-people-fill stat-icon mb-3" style="font-size: 2.5rem; color: white;"></i>
+                <p class="fs-5 mb-0" style="color: white;">Học Viên Tích Cực</p>
+            </div>
+            <div class="col-lg-3 col-md-6 stat-card">
+                <div class="stat-number display-5 fw-bold mb-2" style="color: white;">5+</div>
+                <i class="bi bi-person-workspace stat-icon mb-3" style="font-size: 2.5rem;"></i>
+                <p class="fs-5 mb-0" style="color: white;">Giảng Viên Giàu Kinh Nghiệm</p>
+            </div>
+            <div class="col-lg-3 col-md-6 stat-card">
+                <div class="stat-number display-5 fw-bold mb-2" style="color: white;">15+</div>
+                <i class="bi bi-book-fill stat-icon mb-3" style="font-size: 2.5rem;"></i>
+                <p class="fs-5 mb-0" style="color: white;">Khóa Học Chất Lượng</p>
+            </div>
+            <div class="col-lg-3 col-md-6 stat-card">
+                <div class="stat-number display-5 fw-bold mb-2" style="color: white;">150+</div>
+                <i class="bi bi-check-circle-fill stat-icon mb-3" style="font-size: 2.5rem;"></i>
+                <p class="fs-5 mb-0" style="color: white;">Đăng Ký Thành Công</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section với Image -->
+    <section class="cta-section rounded-3 mb-5 overflow-hidden" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.85) 0%, rgba(118, 75, 162, 0.85) 100%), url('@(Url.Content("~/sourses/IMG_4026.png"))'); background-size: cover; background-position: center; background-attachment: scroll; min-height: 350px;">
+        <div class="cta-content text-white text-center py-5 px-4 d-flex flex-column justify-content-center h-100">
+            <div class="mb-4">
+                <i class="bi bi-lightbulb-fill" style="font-size: 3rem; color: white;"></i>
+            </div>
+            <h2 class="mb-3 display-6 fw-bold" style="color: white;">Sẵn Sàng Bắt Đầu Học?</h2>
+            <p class="lead mb-4" style="color: white;">Tham gia hơn 50 học viên và bắt đầu hành trình học tập của bạn ngay hôm nay!</p>
+            <div>
+                <a href="@Url.Action("Index", "Courses")" class="btn btn-light btn-lg">
+                    <i class="bi bi-arrow-right-circle-fill me-2"></i>Duyệt Khóa Học
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works-section mb-5">
+        <h2 class="text-center mb-5 display-6">
+            <i class="bi bi-gear-fill text-primary me-2"></i>Cách Thức Hoạt Động
+        </h2>
+        
+        <div class="row g-4">
+            <div class="col-lg-6 col-md-12 mb-4">
+                <div class="how-it-works-item card border-0 shadow-sm h-100" style="overflow: hidden;">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-4 d-flex align-items-center justify-content-center p-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <div class="text-center">
+                                <div class="step-number display-5 fw-bold">1</div>
+                            </div>
+                        </div>
+                        <div class="col-md-8 p-4">
+                            <div class="step-content">
+                                <h5 class="fw-bold mb-2">Đăng Ký Tài Khoản</h5>
+                                <p class="text-muted mb-0">Tạo tài khoản miễn phí chỉ trong vài phút bằng email của bạn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 col-md-12 mb-4">
+                <div class="how-it-works-item card border-0 shadow-sm h-100" style="overflow: hidden;">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-4 d-flex align-items-center justify-content-center p-3" style="background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); color: white;">
+                            <div class="text-center">
+                                <div class="step-number display-5 fw-bold">2</div>
+                            </div>
+                        </div>
+                        <div class="col-md-8 p-4">
+                            <div class="step-content">
+                                <h5 class="fw-bold mb-2">Chọn Khóa Học</h5>
+                                <p class="text-muted mb-0">Duyệt qua các khóa học và chọn những khóa học phù hợp với sở thích</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-12 mb-4">
+                <div class="how-it-works-item card border-0 shadow-sm h-100" style="overflow: hidden;">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-4 d-flex align-items-center justify-content-center p-3" style="background: linear-gradient(135deg, #26D07C 0%, #20a661 100%); color: white;">
+                            <div class="text-center">
+                                <div class="step-number display-5 fw-bold">3</div>
+                            </div>
+                        </div>
+                        <div class="col-md-8 p-4">
+                            <div class="step-content">
+                                <h5 class="fw-bold mb-2">Học & Thực Hành</h5>
+                                <p class="text-muted mb-0">Xem bài giảng video và hoàn thành các bài tập thực hành</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-12 mb-4">
+                <div class="how-it-works-item card border-0 shadow-sm h-100" style="overflow: hidden;">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-4 d-flex align-items-center justify-content-center p-3" style="background: linear-gradient(135deg, #FFA502 0%, #ff8c00 100%); color: white;">
+                            <div class="text-center">
+                                <div class="step-number display-5 fw-bold">4</div>
+                            </div>
+                        </div>
+                        <div class="col-md-8 p-4">
+                            <div class="step-content">
+                                <h5 class="fw-bold mb-2">Hoàn Thành & Nâng Cao</h5>
+                                <p class="text-muted mb-0">Hoàn thành khóa học và tiếp tục nâng cao kỹ năng của bạn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Success Stories -->
+    <section class="testimonials-section mb-5">
+        <h2 class="text-center mb-5 display-6">
+            <i class="bi bi-chat-heart-fill text-danger me-2"></i>Câu Chuyện Thành Công
+        </h2>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="testimonial-card card border-0 shadow-sm h-100 p-4">
+                    <div class="testimonial-header d-flex align-items-center mb-3">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="User 1" class="testimonial-avatar rounded-circle me-3" style="width: 60px; height: 60px;">
+                        <div>
+                            <h6 class="mb-0 fw-bold">Nguyễn Văn A</h6>
+                            <small class="text-muted">Học Viên</small>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-muted">CourseHub đã giúp tôi học thêm nhiều kỹ năng lập trình mới. Giảng viên rất tâm huyết và bài giảng dễ hiểu!</p>
+                    <div class="rating">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text_warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="testimonial-card card border-0 shadow-sm h-100 p-4">
+                    <div class="testimonial-header d-flex align-items-center mb-3">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="User 2" class="testimonial-avatar rounded-circle me-3" style="width: 60px; height: 60px;">
+                        <div>
+                            <h6 class="mb-0 fw-bold">Trần Thị B</h6>
+                            <small class="text-muted">Học Viên</small>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-muted">Tôi rất hài lòng với chất lượng các khóa học. Có thể học theo lịch của mình là điểm cộng lớn!</p>
+                    <div class="rating">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="testimonial-card card border-0 shadow-sm h-100 p-4">
+                    <div class="testimonial-header d-flex align-items-center mb-3">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="User 3" class="testimonial-avatar rounded-circle me-3" style="width: 60px; height: 60px;">
+                        <div>
+                            <h6 class="mb-0 fw-bold">Phạm Văn C</h6>
+                            <small class="text-muted">Học Viên</small>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-muted">Nền tảng rất user-friendly và dễ sử dụng. Tôi đã hoàn thành 3 khóa học và sắp bắt đầu khóa thứ 4!</p>
+                    <div class="rating">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+

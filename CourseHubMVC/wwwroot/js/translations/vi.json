@@ -1,0 +1,54 @@
+{
+  "nav": {
+    "home": "Trang Chủ",
+    "courses": "Khóa Học",
+    "myCourses": "Khóa Học Của Tôi",
+    "admin": "Quản Lý",
+    "dashboard": "Thống Kê",
+    "users": "Quản Lý Người Dùng",
+    "categories": "Quản Lý Danh Mục",
+    "profile": "Hồ Sơ",
+    "logout": "Đăng Xuất",
+    "login": "Đăng Nhập",
+    "register": "Đăng Ký"
+  },
+  "buttons": {
+    "submit": "Gửi",
+    "update": "Cập Nhật",
+    "delete": "Xóa",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "edit": "Chỉnh Sửa",
+    "back": "Quay Lại",
+    "search": "Tìm Kiếm"
+  },
+  "labels": {
+    "fullName": "Tên Đầy Đủ",
+    "email": "Email",
+    "password": "Mật Khẩu",
+    "username": "Tên Đăng Nhập",
+    "role": "Vai Trò",
+    "createdDate": "Ngày Tạo",
+    "courseTitle": "Tên Khóa Học",
+    "description": "Mô Tả",
+    "category": "Danh Mục",
+    "image": "Hình Ảnh",
+    "lessonTitle": "Tiêu Đề Bài Giảng",
+    "content": "Nội Dung",
+    "videoUrl": "Link Video YouTube"
+  },
+  "messages": {
+    "successCreate": "Tạo thành công!",
+    "successUpdate": "Cập nhật thành công!",
+    "successDelete": "Xóa thành công!",
+    "errorOccurred": "Đã xảy ra lỗi!",
+    "noResults": "Không tìm thấy kết quả"
+  },
+  "pages": {
+    "dashboard": "Bảng Điều Khiển",
+    "userManagement": "Quản Lý Người Dùng",
+    "courseManagement": "Quản Lý Khóa Học",
+    "categoryManagement": "Quản Lý Danh Mục",
+    "myLessons": "Bài Giảng Của Tôi"
+  }
+}

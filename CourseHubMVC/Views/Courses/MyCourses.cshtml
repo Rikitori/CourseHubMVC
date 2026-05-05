@@ -1,0 +1,64 @@
+@model List<Enrollment>
+
+@{
+    ViewData["Title"] = "Khóa Học Của Tôi";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">@ViewData["Title"]</h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            Bạn chưa đăng ký khóa học nào. <a asp-action="Index">Khám phá khóa học</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var enrollment in Model)
+            {
+                var course = enrollment.Course;
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="@(string.IsNullOrEmpty(course?.ImageUrl) ? "https://static.vecteezy.com/system/resources/previews/048/910/778/non_2x/default-image-missing-placeholder-free-vector.jpg" : course.ImageUrl)"
+                                     class="img-fluid rounded-start h-100" 
+                                     alt="@course?.CourseName" 
+                                     style="object-fit: cover;">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">@course?.CourseName</h5>
+                                    <p class="card-text text-muted">
+                                        <small>Giảng viên: @course?.Instructor?.FullName</small>
+                                    </p>
+                                    <p class="card-text">
+                                        <small class="text-muted">Danh mục: @course?.Category?.CategoryName</small>
+                                    </p>
+                                    <p class="card-text">
+                                        <small class="text-success">
+                                            Đăng ký ngày: @enrollment.EnrollmentDate.ToString("dd/MM/yyyy")
+                                        </small>
+                                    </p>
+                                    <a asp-controller="Courses" asp-action="Learn" asp-route-id="@course?.CourseId" class="btn btn-sm btn-primary">
+                                        Tiếp Tục Học
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

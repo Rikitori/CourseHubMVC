@@ -1,0 +1,52 @@
+@model ApplicationUser
+
+@{
+    ViewData["Title"] = "Thêm Người Dùng";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">@ViewData["Title"]</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tên Đầy Đủ</label>
+                            <input type="text" name="fullName" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mật Khẩu</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Vai Trò</label>
+                            <select name="role" class="form-select" required>
+                                <option value="">-- Chọn Vai Trò --</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Instructor">Giảng Viên</option>
+                                <option value="Student">Học Viên</option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Thêm Người Dùng</button>
+                            <a asp-action="Users" class="btn btn-secondary">Hủy</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

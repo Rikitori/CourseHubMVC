@@ -1,0 +1,54 @@
+{
+  "nav": {
+    "home": "Home",
+    "courses": "Courses",
+    "myCourses": "My Courses",
+    "admin": "Admin",
+    "dashboard": "Dashboard",
+    "users": "Manage Users",
+    "categories": "Manage Categories",
+    "profile": "Profile",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register"
+  },
+  "buttons": {
+    "submit": "Submit",
+    "update": "Update",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "back": "Back",
+    "search": "Search"
+  },
+  "labels": {
+    "fullName": "Full Name",
+    "email": "Email",
+    "password": "Password",
+    "username": "Username",
+    "role": "Role",
+    "createdDate": "Created Date",
+    "courseTitle": "Course Title",
+    "description": "Description",
+    "category": "Category",
+    "image": "Image",
+    "lessonTitle": "Lesson Title",
+    "content": "Content",
+    "videoUrl": "YouTube Video Link"
+  },
+  "messages": {
+    "successCreate": "Created successfully!",
+    "successUpdate": "Updated successfully!",
+    "successDelete": "Deleted successfully!",
+    "errorOccurred": "An error occurred!",
+    "noResults": "No results found"
+  },
+  "pages": {
+    "dashboard": "Dashboard",
+    "userManagement": "User Management",
+    "courseManagement": "Course Management",
+    "categoryManagement": "Category Management",
+    "myLessons": "My Lessons"
+  }
+}

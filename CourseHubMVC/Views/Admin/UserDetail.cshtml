@@ -1,0 +1,103 @@
+@model ApplicationUser
+
+@{
+    ViewData["Title"] = "Chi Tiết Người Dùng";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary t">
+                    <h3 class="mb-0">@ViewData["Title"]</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h5>Thông Tin Cơ Bản</h5>
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Tên Đăng Nhập:</strong></td>
+                                    <td>@Model.UserName</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tên Đầy Đủ:</strong></td>
+                                    <td>@Model.FullName</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Email:</strong></td>
+                                    <td>@Model.Email</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Vai Trò:</strong></td>
+                                    <td><span class="badge bg-primary">@Model.Role</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Email Xác Nhận:</strong></td>
+                                    <td>@(Model.EmailConfirmed ? "✓ Đã xác nhận" : "✗ Chưa xác nhận")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ngày Tạo:</strong></td>
+                                    <td>@Model.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Thông Tin Khác</h5>
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Số Điện Thoại:</strong></td>
+                                    <td>@(string.IsNullOrEmpty(Model.PhoneNumber) ? "Chưa cập nhật" : Model.PhoneNumber)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Số Điện Thoại Xác Nhận:</strong></td>
+                                    <td>@(Model.PhoneNumberConfirmed ? "✓ Đã xác nhận" : "✗ Chưa xác nhận")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Khóa Tài Khoản:</strong></td>
+                                    <td>@(Model.LockoutEnabled ? "Có thể khóa" : "Không thể khóa")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Xác Thực 2 Lớp:</strong></td>
+                                    <td>@(Model.TwoFactorEnabled ? "✓ Bật" : "✗ Tắt")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Vai Trò:</strong></td>
+                                    <td>
+                                        @if (ViewBag.UserRoles != null && ViewBag.UserRoles.Count > 0)
+                                        {
+                                            @foreach (var role in ViewBag.UserRoles)
+                                            {
+                                                <span class="badge bg-info">@role</span>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Không có vai trò</span>
+                                        }
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex gap-2">
+                        <a asp-action="EditUser" asp-route-id="@Model.Id" class="btn btn-primary">
+                            Chỉnh Sửa
+                        </a>
+                        <form method="post" asp-action="DeleteUser" asp-route-id="@Model.Id" style="display: inline;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?')">
+                                Xóa
+                            </button>
+                        </form>
+                        <a asp-action="Users" class="btn btn-secondary">
+                            Quay Lại
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

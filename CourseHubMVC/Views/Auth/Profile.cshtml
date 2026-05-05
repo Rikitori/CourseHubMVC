@@ -1,0 +1,264 @@
+@model CourseHubMVC.Models.ViewModels.ProfileViewModel
+@{
+    ViewData["Title"] = "Hồ Sơ Của Tôi - My Profile";
+}
+
+<div class="container py-5">
+    <!-- Profile Header -->
+    <div class="card mb-4" style="background: var(--primary-gradient); color: white; border: none;">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center mb-3 mb-md-0">
+                    @if (!string.IsNullOrEmpty(Model.ProfilePictureUrl))
+                    {
+                        <img src="@Model.ProfilePictureUrl" alt="Profile Picture" class="img-fluid rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 4px solid white;">
+                    }
+                    else
+                    {
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 120px; height: 120px; background-color: rgba(255,255,255,0.3); margin: 0 auto;">
+                            <i class="bi bi-person-fill" style="font-size: 3rem;"></i>
+                        </div>
+                    }
+                </div>
+                <div class="col-md-10">
+                    <h1 class="mb-2">@Model.FullName</h1>
+                    <p class="mb-1">
+                        <i class="bi bi-envelope"></i> @Model.Email
+                    </p>
+                    <p class="mb-0">
+                        @if (Model.Role == "Admin")
+                        {
+                            <span class="badge bg-danger">
+                                <i class="bi bi-shield-fill"></i> Admin
+                            </span>
+                        }
+                        else if (Model.Role == "Instructor")
+                        {
+                            <span class="badge bg-info">
+                                <i class="bi bi-person-badge"></i> Giảng Viên / Instructor
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">
+                                <i class="bi bi-person-check"></i> Học Viên / Student
+                            </span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Profile Information -->
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header" style="background: var(--primary-gradient); color: white; border: none;">
+                    <h5 class="mb-0">
+                        <i class="bi bi-info-circle"></i> Thông Tin Tài Khoản / Account Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Tên Đầy Đủ / Full Name</label>
+                            <p class="fs-5 fw-bold">@Model.FullName</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Tên Người Dùng / Username</label>
+                            <p class="fs-5 fw-bold">@Model.UserName</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Email</label>
+                            <p class="fs-5 fw-bold">@Model.Email</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Vai Trò / Role</label>
+                            <p class="fs-5 fw-bold">
+                                @if (Model.Role == "Admin")
+                                {
+                                    <span>Quản Trị Viên / Administrator</span>
+                                }
+                                else if (Model.Role == "Instructor")
+                                {
+                                    <span>Giảng Viên / Instructor</span>
+                                }
+                                else
+                                {
+                                    <span>Học Viên / Student</span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Ngày Tham Gia / Joined Date</label>
+                            <p class="fs-5 fw-bold">@Model.CreatedDate.ToString("dd/MM/yyyy HH:mm:ss")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Thời Gian Tham Gia / Member Since</label>
+                            <p class="fs-5 fw-bold">
+                                @{
+                                    var daysAgo = (DateTime.Now - Model.CreatedDate).Days;
+                                    if (daysAgo == 0)
+                                    {
+                                        <span>Hôm nay / Today</span>
+                                    }
+                                    else if (daysAgo == 1)
+                                    {
+                                        <span>Hôm qua / Yesterday</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@daysAgo ngày trước / @daysAgo days ago</span>
+                                    }
+                                }
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card" style="border: 1px solid var(--border-color);">
+                        <div class="card-body text-center">
+                            <div style="color: var(--primary-color); font-size: 2.5rem;">
+                                <i class="bi bi-book-fill"></i>
+                            </div>
+                            <h4 class="mt-2">@Model.EnrolledCoursesCount</h4>
+                            <p class="text-muted mb-0">Khóa Học Đã Tham Gia / Enrolled Courses</p>
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.Role == "Instructor" || Model.Role == "Admin")
+                {
+                    <div class="col-md-6">
+                        <div class="card" style="border: 1px solid var(--border-color);">
+                            <div class="card-body text-center">
+                                <div style="color: var(--primary-color); font-size: 2.5rem;">
+                                    <i class="bi bi-pencil-square"></i>
+                                </div>
+                                <h4 class="mt-2">@Model.CreatedCoursesCount</h4>
+                                <p class="text-muted mb-0">Khóa Học Đã Tạo / Created Courses</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Quick Links Sidebar -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header" style="background: var(--primary-gradient); color: white; border: none;">
+                    <h5 class="mb-0">
+                        <i class="bi bi-lightning-fill"></i> Thao Tác Nhanh / Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Index", "Courses")" class="btn btn-primary">
+                            <i class="bi bi-book-fill"></i> Xem Khóa Học / View Courses
+                        </a>
+
+                        @if (User.IsInRole("Instructor") || User.IsInRole("Admin"))
+                        {
+                            <a href="@Url.Action("Index", "InstructorCourses")" class="btn btn-primary">
+                                <i class="bi bi-pencil-square"></i> Khóa Học Của Tôi / My Courses
+                            </a>
+                        }
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a href="@Url.Action("Dashboard", "Admin")" class="btn btn-danger">
+                                <i class="bi bi-gear-fill"></i> Quản Lý Hệ Thống / Admin Dashboard
+                            </a>
+                        }
+
+                        <a href="#" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#settingsModal">
+                            <i class="bi bi-sliders"></i> Cài Đặt / Settings
+                        </a>
+
+                        <hr>
+
+                        <form method="post" asp-controller="Auth" asp-action="Logout" class="mt-2">
+                            <button type="submit" class="btn btn-outline-danger w-100">
+                                <i class="bi bi-box-arrow-right"></i> Đăng Xuất / Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Card -->
+            <div class="card mt-3" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                <div class="card-body">
+                    <h6 class="card-title mb-3">
+                        <i class="bi bi-bell"></i> Thông Báo / Information
+                    </h6>
+                    <p class="card-text small text-muted mb-0">
+                        Để chỉnh sửa thông tin hồ sơ của bạn, hãy liên hệ với quản trị viên.
+                    </p>
+                    <p class="card-text small text-muted">
+                        To edit your profile information, please contact the administrator.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background: var(--primary-gradient); color: white;">
+                <h5 class="modal-title" id="settingsModalLabel">
+                    <i class="bi bi-sliders"></i> Cài Đặt / Settings
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <h6 class="mb-2">Chủ Đề / Theme</h6>
+                    <p class="text-muted small mb-2">Chọn chủ đề sáng hoặc tối / Choose light or dark theme</p>
+                    <button class="btn btn-outline-secondary btn-sm me-2" onclick="ThemeManager.setTheme('light')">
+                        <i class="bi bi-sun-fill"></i> Sáng / Light
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="ThemeManager.setTheme('dark')">
+                        <i class="bi bi-moon-fill"></i> Tối / Dark
+                    </button>
+                </div>
+
+                <hr>
+
+                <div class="mb-3">
+                    <h6 class="mb-2">Ngôn Ngữ / Language</h6>
+                    <p class="text-muted small mb-2">Chọn ngôn ngữ yêu thích / Choose your preferred language</p>
+                    <select class="form-select form-select-sm" id="settingsLanguageSelector">
+                        <option value="vi">Tiếng Việt</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng / Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --border-color: var(--border-color);
+        --bg-tertiary: var(--bg-tertiary);
+    }
+</style>

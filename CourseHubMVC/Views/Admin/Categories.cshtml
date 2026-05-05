@@ -1,0 +1,68 @@
+@model List<Category>
+
+@{
+    ViewData["Title"] = "Quản Lý Danh Mục";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h1>@ViewData["Title"]</h1>
+        </div>
+        <div class="col-md-6 text-end">
+            <a asp-action="CreateCategory" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Thêm Danh Mục
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">Không tìm thấy danh mục nào</div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var category in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">@category.CategoryName</h5>
+                            <p class="card-text text-muted">@category.Description</p>
+                            <p class="card-text">
+                                <small class="text-muted">Tạo: @category.CreatedDate.ToString("dd/MM/yyyy")</small>
+                            </p>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <a asp-action="EditCategory" asp-route-id="@category.CategoryId" class="btn btn-sm btn-primary">
+                                Sửa
+                            </a>
+                            <form method="post" asp-action="DeleteCategory" asp-route-id="@category.CategoryId" style="display: inline;">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục này?')">
+                                    Xóa
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

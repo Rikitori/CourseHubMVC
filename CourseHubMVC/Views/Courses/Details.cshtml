@@ -1,0 +1,123 @@
+@model Course
+
+@{
+    ViewData["Title"] = Model.CourseName;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Course Info -->
+        <div class="col-md-8">
+            <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://images.unsplash.com/photo-1516534775068-bb57adebc00d?w=600&h=400&fit=crop" : Model.ImageUrl)" 
+                 alt="@Model.CourseName" 
+                 class="img-fluid rounded mb-4" 
+                 style="max-height: 400px; object-fit: cover; width: 100%;">
+
+            <h1>@Model.CourseName</h1>
+            <p class="text-muted mb-2">
+                <strong>Danh mục:</strong> @Model.Category?.CategoryName
+            </p>
+            <p class="text-muted mb-3">
+                <strong>Giảng viên:</strong> @Model.Instructor?.FullName
+            </p>
+
+            <hr>
+
+            <h3>Mô Tả</h3>
+            <p>@Model.Description</p>
+
+            <hr>
+
+            <h3>Danh Sách Bài Giảng</h3>
+            @if (Model.Lessons == null || Model.Lessons.Count == 0)
+            {
+                <p class="text-danger">Khóa học này chưa có bài giảng nào.</p>
+            }
+            else
+            {
+                <div class="list-group">
+                    @foreach (var lesson in Model.Lessons.OrderBy(l => l.LessonOrder))
+                    {
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary me-2">Bài @lesson.LessonOrder</span>
+                                    <strong>@lesson.LessonTitle</strong>
+                                </div>
+                                @if (!string.IsNullOrEmpty(lesson.YouTubeUrl))
+                                {
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-play-circle"></i> Có video
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h4 class="card-title">Thông Tin Khóa Học</h4>
+
+                    <p>
+                        <strong>Số Học Viên:</strong><br>
+                        <span class="badge bg-success">@Model.Enrollments?.Count</span>
+                    </p>
+
+                    <p>
+                        <strong>Số Bài Giảng:</strong><br>
+                        <span class="badge bg-primary">@Model.Lessons?.Count</span>
+                    </p>
+
+                    <p class="text-muted">
+                        <small>Tạo ngày: @Model.CreatedDate.ToString("dd/MM/yyyy")</small>
+                    </p>
+
+                    <hr>
+
+                    @if (!ViewBag.IsEnrolled)
+                    {
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            var userRole = ViewBag.UserRole?.ToString() ?? "";
+                            var isAdminOrInstructor = userRole == "Admin" || userRole == "Instructor";
+
+                            @if (isAdminOrInstructor)
+                            {
+                                <div class="alert alert-warning" role="alert">
+                                    <i class="bi bi-exclamation-circle"></i>
+                                    <strong>Không thể đăng ký</strong><br>
+                                    <small>Tài khoản Admin/Giảng viên không thể đăng ký khóa học</small>
+                                </div>
+                            }
+                            else
+                            {
+                                <form asp-action="Enroll" method="post">
+                                    <input type="hidden" name="courseId" value="@Model.CourseId">
+                                    <button type="submit" class="btn btn-success w-100">
+                                        <i class="bi bi-plus-circle"></i> Đăng Ký Khóa Học
+                                    </button>
+                                </form>
+                            }
+                        }
+                        else
+                        {
+                            <a asp-controller="Auth" asp-action="Login" class="btn btn-primary w-100">Đăng Nhập để Đăng Ký</a>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle"></i> Bạn đã đăng ký khóa học này
+                        </div>
+                        <a asp-action="Learn" asp-route-id="@Model.CourseId" class="btn btn-info w-100">Bắt Đầu Học</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

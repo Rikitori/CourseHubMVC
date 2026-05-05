@@ -1,0 +1,251 @@
+@model UsersPaginationViewModel
+
+@{
+    ViewData["Title"] = "Quản Lý Người Dùng";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h1>@ViewData["Title"]</h1>
+        </div>
+        <div class="col-md-6 text-end">
+            <a asp-action="CreateUser" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Thêm Người Dùng
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Search and Filter Section -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <form method="get" asp-action="Users" class="row g-3">
+                <div class="col-md-8">
+                    <label for="search" class="form-label">
+                        <i class="bi bi-search me-2"></i>Tìm Kiếm
+                    </label>
+                    <input type="text" class="form-control" id="search" name="search" 
+                           placeholder="Tìm theo tên, email, tên đăng nhập..." 
+                           value="@Model.SearchTerm">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i> Tìm
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Filter Buttons -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="btn-group" role="group">
+                <a asp-action="Users" asp-route-role="" asp-route-search="@Model.SearchTerm" 
+                   class="btn btn-outline-primary @(Model.SelectedRole == "" ? "active" : "")">
+                    <i class="bi bi-list"></i> Tất Cả
+                </a>
+                <a asp-action="Users" asp-route-role="Admin" asp-route-search="@Model.SearchTerm" 
+                   class="btn btn-outline-danger @(Model.SelectedRole == "Admin" ? "active" : "")">
+                    <i class="bi bi-shield-check"></i> Admin
+                </a>
+                <a asp-action="Users" asp-route-role="Instructor" asp-route-search="@Model.SearchTerm" 
+                   class="btn btn-outline-success @(Model.SelectedRole == "Instructor" ? "active" : "")">
+                    <i class="bi bi-person-check"></i> Giảng Viên
+                </a>
+                <a asp-action="Users" asp-route-role="Student" asp-route-search="@Model.SearchTerm" 
+                   class="btn btn-outline-info @(Model.SelectedRole == "Student" ? "active" : "")">
+                    <i class="bi bi-person"></i> Học Viên
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Count Info -->
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <p class="text-muted">
+                <i class="bi bi-info-circle me-2"></i>
+                Tìm thấy <strong>@Model.TotalUsers</strong> người dùng
+                @if (!string.IsNullOrEmpty(Model.SearchTerm))
+                {
+                    <text> phù hợp với "<strong>@Model.SearchTerm</strong>"</text>
+                }
+            </p>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    @if (Model.TotalUsers == 0)
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            Không tìm thấy người dùng nào
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table">
+                    <tr>
+                        <th><i class="bi bi-person-circle me-2"></i>Tên Đăng Nhập</th>
+                        <th><i class="bi bi-person me-2"></i>Tên Đầy Đủ</th>
+                        <th><i class="bi bi-envelope me-2"></i>Email</th>
+                        <th><i class="bi bi-tag me-2"></i>Vai Trò</th>
+                        <th><i class="bi bi-calendar me-2"></i>Ngày Tạo</th>
+                        <th style="width: 250px;"><i class="bi bi-gear me-2"></i>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        <tr>
+                            <td>
+                                <span class="">@user.UserName</span>
+                            </td>
+                            <td>
+                                <span class="">@user.FullName</span>
+                            </td>
+                            <td>
+                                <span class="">@user.Email</span>
+                            </td>
+                            <td>
+                                @if (user.Role == "Admin")
+                                {
+                                    <span class="badge bg-danger">
+                                        <i class="bi bi-shield-check me-1"></i>@user.Role
+                                    </span>
+                                }
+                                else if (user.Role == "Instructor")
+                                {
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-person-check me-1"></i>@user.Role
+                                    </span>
+                                }
+                                else if (user.Role == "Student")
+                                {
+                                    <span class="badge bg-info">
+                                        <i class="bi bi-person me-1"></i>@user.Role
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        <i class="bi bi-question-lg me-1"></i>@user.Role
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                <span class="">@user.CreatedDate.ToString("dd/MM/yyyy")</span>
+                            </td>
+                            <td>
+                                <a asp-action="UserDetail" asp-route-id="@user.Id" class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i> Chi Tiết
+                                </a>
+                                <a asp-action="EditUser" asp-route-id="@user.Id" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-pencil"></i> Sửa
+                                </a>
+                                <form method="post" asp-action="DeleteUser" asp-route-id="@user.Id" style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?')">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        @if (Model.TotalPages > 1)
+        {
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    @if (Model.CurrentPage > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" asp-action="Users" asp-route-page="1" 
+                               asp-route-role="@Model.SelectedRole" asp-route-search="@Model.SearchTerm">
+                                <i class="bi bi-chevron-double-left"></i> Đầu
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" asp-action="Users" asp-route-page="@(Model.CurrentPage - 1)" 
+                               asp-route-role="@Model.SelectedRole" asp-route-search="@Model.SearchTerm">
+                                <i class="bi bi-chevron-left"></i> Trước
+                            </a>
+                        </li>
+                    }
+
+                    @for (int i = Math.Max(1, Model.CurrentPage - 2); i <= Math.Min(Model.TotalPages, Model.CurrentPage + 2); i++)
+                    {
+                        <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                            <a class="page-link" asp-action="Users" asp-route-page="@i" 
+                               asp-route-role="@Model.SelectedRole" asp-route-search="@Model.SearchTerm">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    @if (Model.CurrentPage < Model.TotalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" asp-action="Users" asp-route-page="@(Model.CurrentPage + 1)" 
+                               asp-route-role="@Model.SelectedRole" asp-route-search="@Model.SearchTerm">
+                                Tiếp <i class="bi bi-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" asp-action="Users" asp-route-page="@Model.TotalPages" 
+                               asp-route-role="@Model.SelectedRole" asp-route-search="@Model.SearchTerm">
+                                Cuối <i class="bi bi-chevron-double-right"></i>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+
+            <div class="text-center mb-4">
+                <small class="text-muted">
+                    Trang <strong>@Model.CurrentPage</strong> / <strong>@Model.TotalPages</strong> 
+                    (Hiển thị @Model.Users.Count trên @Model.PageSize mỗi trang)
+                </small>
+            </div>
+        }
+    }
+</div>
+
+<style>
+    .table-dark {
+        background-color: #2b3035;
+        color: #e0e0e0;
+    }
+
+    .table-dark thead.table-darker {
+        background-color: #1a1d21;
+    }
+
+    .table-dark tbody tr:hover {
+        background-color: #3a3f45;
+    }
+
+    .table-dark td {
+        border-color: #404449;
+    }
+
+    .badge {
+        font-weight: 600;
+        padding: 0.5rem 0.75rem;
+    }
+</style>

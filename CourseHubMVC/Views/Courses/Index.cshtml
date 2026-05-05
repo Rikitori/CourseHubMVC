@@ -1,0 +1,192 @@
+@model List<Course>
+
+@{
+    ViewData["Title"] = "Danh Sách Khóa Học";
+}
+
+<div class="container mt-4">
+    <div class="mb-5">
+        <h1 class="mb-2" style="color: var(--primary-color);">@ViewData["Title"]</h1>
+        <p class="text-muted">Khám phá hơn 100 khóa học từ các giảng viên tốt nhất</p>
+    </div>
+
+    <!-- Filter and Search -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="get" class="row g-3">
+                        <!-- Search Input -->
+                        <div class="col-md-6">
+                            <label class="form-label">
+                                <i class="bi bi-search"></i> Tìm kiếm
+                            </label>
+                            <input type="text" name="searchTerm" class="form-control" placeholder="Tìm kiếm khóa học..." value="@ViewBag.SearchTerm">
+                        </div>
+
+                        <!-- Category Filter -->
+                        <div class="col-md-4">
+                            <label class="form-label">
+                                <i class="bi bi-tag"></i> Danh mục
+                            </label>
+                            <select name="categoryId" class="form-select">
+                                <option value="">Tất cả danh mục</option>
+                                @foreach (var category in ViewBag.Categories)
+                                {
+                                    <option value="@category.CategoryId" selected="@(ViewBag.SelectedCategory == category.CategoryId)">
+                                        @category.CategoryName
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Search Button -->
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-search"></i> Tìm
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="row">
+        @if (Model.Count == 0)
+        {
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> Không tìm thấy khóa học nào!
+                </div>
+            </div>
+        }
+        else
+        {
+            @foreach (var course in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card course-card h-100">
+                        <div class="position-relative overflow-hidden course-image-container">
+                            <img src="@(string.IsNullOrEmpty(course.ImageUrl) ? "https://static.vecteezy.com/system/resources/previews/048/910/778/non_2x/default-image-missing-placeholder-free-vector.jpg" : course.ImageUrl)"
+                                 class="course-image card-img-top" 
+                                 alt="@course.CourseName"
+                                 style="object-fit: cover; height: 250px;">
+                            <div class="position-absolute top-0 end-0 p-2">
+                                <span class="badge" style="background: var(--primary-gradient);">
+                                    <i class="bi bi-star-fill"></i> Popular
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body course-card-body d-flex flex-column">
+                            <div class="mb-3">
+                                <p class="mb-1">
+                                    <small class="badge" style="background-color: var(--secondary-color); color: white;">
+                                        @course.Category?.CategoryName
+                                    </small>
+                                </p>
+                                <h5 class="card-title mt-2">@course.CourseName</h5>
+                                <p class="card-text text-muted small mb-2">
+                                    <i class="bi bi-person-circle"></i> @course.Instructor?.FullName
+                                </p>
+                            </div>
+
+                            <p class="card-text flex-grow-1" style="color: var(--text-secondary); font-size: 0.95rem;">
+                                @if (course.Description?.Length > 100)
+                                {
+                                    <text>@course.Description.Substring(0, 100)...</text>
+                                }
+                                else
+                                {
+                                    @course.Description
+                                }
+                            </p>
+
+                            <div class="mb-3 pt-2 border-top" style="border-color: var(--border-color);">
+                                <p class="mb-0">
+                                    <small>
+                                        <i class="bi bi-people-fill" style="color: var(--primary-color);"></i>
+                                        <strong class="course-price">@(course.Enrollments?.Count ?? 0) học viên</strong>
+                                    </small>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="card-footer" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+                            <a asp-action="Details" asp-route-id="@course.CourseId" class="btn btn-sm btn-primary w-100">
+                                <i class="bi bi-arrow-right"></i> Xem Chi Tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    <!-- Pagination -->
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" 
+                           asp-route-page="1" 
+                           asp-route-categoryId="@ViewBag.SelectedCategory"
+                           asp-route-searchTerm="@ViewBag.SearchTerm">
+                            <i class="bi bi-chevron-double-left"></i> Đầu
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" 
+                           asp-route-page="@(ViewBag.CurrentPage - 1)" 
+                           asp-route-categoryId="@ViewBag.SelectedCategory"
+                           asp-route-searchTerm="@ViewBag.SearchTerm">
+                            <i class="bi bi-chevron-left"></i> Trước
+                        </a>
+                    </li>
+                }
+
+                @for (int i = Math.Max(1, ViewBag.CurrentPage - 2); i <= Math.Min(ViewBag.TotalPages, ViewBag.CurrentPage + 2); i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" asp-action="Index" 
+                           asp-route-page="@i" 
+                           asp-route-categoryId="@ViewBag.SelectedCategory"
+                           asp-route-searchTerm="@ViewBag.SearchTerm">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" 
+                           asp-route-page="@(ViewBag.CurrentPage + 1)" 
+                           asp-route-categoryId="@ViewBag.SelectedCategory"
+                           asp-route-searchTerm="@ViewBag.SearchTerm">
+                            Tiếp <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" 
+                           asp-route-page="@ViewBag.TotalPages" 
+                           asp-route-categoryId="@ViewBag.SelectedCategory"
+                           asp-route-searchTerm="@ViewBag.SearchTerm">
+                            Cuối <i class="bi bi-chevron-double-right"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+
+        <div class="text-center mb-4">
+            <small class="text-muted">
+                Trang <strong>@ViewBag.CurrentPage</strong> / <strong>@ViewBag.TotalPages</strong> 
+                (Tổng cộng <strong>@ViewBag.TotalCourses</strong> khóa học)
+            </small>
+        </div>
+    }
+</div>
